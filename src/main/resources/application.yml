@@ -1,0 +1,17 @@
+server:
+  port: 1313
+spring:
+  application:
+    name: Online Quiz Platform
+  datasource:
+    url: jdbc:h2:./db/online_quiz;AUTO_SERVER=TRUE
+    username: quiz
+    password: qwerty
+    driver-class-name: org.h2.Driver
+  liquibase:
+    change-log: classpath:/db/changelog/master.yaml
+logging:
+  level:
+    root: INFO
+    kg.attractor.online_quiz_platform: INFO
+    org.springframework: WARN
