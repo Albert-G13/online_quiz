@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003
+      author: Albert G.
+      changes:
+        - createTable:
+            tableName: questions
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: question_text
+                  type: varchar
+              - column:
+                  name: quiz_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_questions_quiz_id
+                    references: quizzes(id)

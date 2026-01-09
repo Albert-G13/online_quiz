@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007
+      author: Albert G.
+      changes:
+        - addColumn:
+              tableName: users_table
+              columns:
+                - column:
+                    name: role
+                    type: varchar
+                    defaultValue: ROLE_USER
+        - addColumn:
+            tableName: users_table
+            columns:
+              - column:
+                  name: enabled
+                  type: boolean
+                  defaultValueBoolean: true

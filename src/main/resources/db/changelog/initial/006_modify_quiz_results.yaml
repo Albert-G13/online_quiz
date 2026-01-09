@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006
+      author: Albert G.
+      changes:
+        - addColumn:
+            tableName: quiz_results
+            columns:
+              - column:
+                  name: rating
+                  type: int
+              - column:
+                  name: completed_at
+                  type: timestamp
+        - addUniqueConstraint:
+            tableName: quiz_results
+            columnNames: user_id, quiz_id
+            constraintName: uq_user_quiz

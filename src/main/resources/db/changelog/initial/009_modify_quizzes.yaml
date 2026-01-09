@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009
+      author: Albert G.
+      changes:
+        - addColumn:
+            tableName: quizzes
+            columns:
+              - column:
+                  name: category_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_quiz_category
+                    references: categories(id)

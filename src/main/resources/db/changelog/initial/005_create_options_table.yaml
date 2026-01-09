@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005
+      author: Albert G.
+      changes:
+        - createTable:
+            tableName: options
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: option_text
+                  type: varchar
+              - column:
+                  name: is_correct
+                  type: boolean
+              - column:
+                  name: question_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_options_question_id
+                    references: questions(id)
